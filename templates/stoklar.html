@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h1>Depo stokları</h1>
+<table>
+  <tr><th>Depo</th><th>Ürün</th><th>Miktar</th><th>Kritik seviye</th><th>Durum</th></tr>
+  {% for s in liste %}
+  <tr class="{{ 'kritik' if s.durum == 'Kritik' }}">
+    <td>{{ s.depoAdi }}</td><td>{{ s.urunAdi }}</td><td>{{ s.miktar }}</td><td>{{ s.kritikSeviye }}</td><td>{{ s.durum }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="5" class="bos">Henüz stok kaydı yok. Stok girişi sayfasından ürün ekleyin.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

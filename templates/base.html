@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block baslik %}Depo Takip{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<aside>
+  <div class="marka">Depo Takip</div>
+  <nav>
+    <a href="/">Ana sayfa</a>
+    <a href="/stoklar">Stoklar</a>
+    <a href="/stok_giris">Stok girişi</a>
+    <a href="/siparisler">Siparişler</a>
+    <a href="/transferler">Transferler</a>
+  </nav>
+</aside>
+<main>
+  {% for kat, m in get_flashed_messages(with_categories=true) %}
+  <div class="mesaj {{ kat }}">{{ m }}</div>
+  {% endfor %}
+  {% block icerik %}{% endblock %}
+</main>
+</body>
+</html>

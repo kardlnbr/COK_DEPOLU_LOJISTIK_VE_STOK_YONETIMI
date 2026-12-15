@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h1>Siparişler</h1>
+<form method="post">
+  <label>Müşteri
+    <select name="musteriID" required>{% for m in musteriler %}<option value="{{ m.musteriID }}">{{ m.adSoyadUnvan }}</option>{% endfor %}</select>
+  </label>
+  <label>Ürün
+    <select name="urunID" required>{% for u in urunler %}<option value="{{ u.urunID }}">{{ u.urunAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Çıkış deposu
+    <select name="depoID" required>{% for d in depolar %}<option value="{{ d.depoID }}">{{ d.depoAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Miktar <input type="number" name="miktar" min="1" required></label>
+  <label>İskonto (%) <input type="number" name="iskonto" min="0" max="100" step="0.01" value="0"></label>
+  <button>Siparişi oluştur</button>
+</form>
+<table>
+  <tr><th>No</th><th>Müşteri</th><th>Tarih</th><th>Durum</th><th>Toplam (KDV dahil)</th><th></th></tr>
+  {% for s in liste %}
+  <tr class="{{ 'pasif' if s.durum == 'Iptal' }}">
+    <td>{{ s.siparisID }}</td><td>{{ s.musteri }}</td>
+    <td>{{ s.siparisTarihi.strftime('%d.%m.%Y %H:%M') }}</td><td>{{ s.durum }}</td>
+    <td>{{ '%.2f'|format(s.toplamTutar) }} TL</td>
+    <td>{% if s.durum != 'Iptal' %}<form method="post" action="/siparis_iptal/{{ s.siparisID }}"><button class="ikincil">İptal et</button></form>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="bos">Henüz sipariş yok.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

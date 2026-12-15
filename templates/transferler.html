@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h1>Depolar arası transferler</h1>
+<form method="post">
+  <label>Kaynak depo
+    <select name="kaynakDepoID" required>{% for d in depolar %}<option value="{{ d.depoID }}">{{ d.depoAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Hedef depo
+    <select name="hedefDepoID" required>{% for d in depolar %}<option value="{{ d.depoID }}">{{ d.depoAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Ürün
+    <select name="urunID" required>{% for u in urunler %}<option value="{{ u.urunID }}">{{ u.urunAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Miktar <input type="number" name="miktar" min="1" required></label>
+  <button>Transfer emri oluştur</button>
+</form>
+<table>
+  <tr><th>No</th><th>Kaynak</th><th>Hedef</th><th>Ürünler</th><th>Durum</th><th></th></tr>
+  {% for t in liste %}
+  <tr>
+    <td>{{ t.transferID }}</td><td>{{ t.kaynak }}</td><td>{{ t.hedef }}</td><td>{{ t.urunler }}</td><td>{{ t.durum }}</td>
+    <td>
+      {% if t.durum == 'Beklemede' %}
+      <form method="post" action="/transfer_onayla/{{ t.transferID }}"><button class="ikincil">Onayla</button></form>
+      {% elif t.durum in ('Onaylandi', 'Yolda') %}
+      <form method="post" action="/transfer_tamamla/{{ t.transferID }}"><button>Tamamla</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="bos">Henüz transfer emri yok.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

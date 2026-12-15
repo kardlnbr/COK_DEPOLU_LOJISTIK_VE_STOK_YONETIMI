@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h1>Genel durum</h1>
+<div class="ozet">
+  <div><b>{{ ozet.depo }}</b> aktif depo</div>
+  <div><b>{{ ozet.urun }}</b> ürün kartı</div>
+  <div class="uyari"><b>{{ ozet.kritik }}</b> kritik stok</div>
+  <div><b>{{ ozet.siparis }}</b> geçerli sipariş</div>
+</div>
+<h2>Kritik seviyedeki ürünler</h2>
+{% if kritikler %}
+<table>
+  <tr><th>Depo</th><th>Ürün</th><th>Mevcut</th><th>Kritik seviye</th></tr>
+  {% for k in kritikler %}
+  <tr class="kritik"><td>{{ k.depoAdi }}</td><td>{{ k.urunAdi }}</td><td>{{ k.miktar }}</td><td>{{ k.kritikSeviye }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="bos">Şu an kritik seviyede ürün yok.</p>
+{% endif %}
+{% endblock %}

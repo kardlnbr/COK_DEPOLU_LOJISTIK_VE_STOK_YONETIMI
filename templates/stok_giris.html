@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block icerik %}
+<h1>Stok girişi</h1>
+<form method="post">
+  <label>Depo
+    <select name="depoID" required>{% for d in depolar %}<option value="{{ d.depoID }}">{{ d.depoAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Ürün
+    <select name="urunID" required>{% for u in urunler %}<option value="{{ u.urunID }}">{{ u.urunAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Tedarikçi
+    <select name="tedarikciID"><option value="">Belirtilmedi</option>{% for t in tedarikciler %}<option value="{{ t.tedarikciID }}">{{ t.firmaAdi }}</option>{% endfor %}</select>
+  </label>
+  <label>Miktar <input type="number" name="miktar" min="1" required></label>
+  <label>Açıklama <input type="text" name="aciklama" maxlength="250"></label>
+  <button>Girişi kaydet</button>
+</form>
+{% endblock %}
