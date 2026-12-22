@@ -31,3 +31,4 @@ def yaz(sorgu, parametre=()):
 def hata_mesaji(e):
     metin = str(e.args[-1]) if e.args else str(e)
     return metin.split("]")[-1].split("(")[0].strip()
+# Database connection helpers

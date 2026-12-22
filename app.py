@@ -124,3 +124,4 @@ def transfer_tamamla(transfer_id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+# Flask application entry point
